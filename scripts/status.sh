@@ -1,12 +1,12 @@
 #!/bin/bash
 
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." || exit 1
+
 echo "=== Ollama ==="
-
-systemctl status ollama --no-pager
-
+ollama_status=0
+systemctl status ollama --no-pager || ollama_status=$?
 
 echo
-
-echo "=== Docker ==="
-
-docker ps
+echo "=== Open WebUI ==="
+docker compose ps || exit $?
+exit "$ollama_status"
