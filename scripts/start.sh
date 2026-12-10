@@ -7,7 +7,7 @@ echo "Starting LocalMind..."
 
 sudo systemctl start ollama
 
-docker compose up -d
+docker compose up --wait --wait-timeout 120
 
 echo "LocalMind started."
 echo "Open WebUI: http://localhost:3000"
